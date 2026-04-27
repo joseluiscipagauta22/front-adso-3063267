@@ -3,6 +3,7 @@
     #drawer
     class="sidenav"
     fixedInViewport
+    [autoFocus]="false"
     [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
     [mode]="(isHandset$ | async) ? 'over' : 'side'"
     [opened]="(isHandset$ | async) === false"
@@ -10,6 +11,11 @@
     <mat-toolbar>Menu</mat-toolbar>
     @if (authService.isAuthenticated()) {
       <mat-nav-list>
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Inicio</span>
+        </a>
+        
         @for (moduleName of menuItems(); track moduleName) {
           <a mat-list-item 
             [routerLink]="'/' + moduleName.toLowerCase()" 

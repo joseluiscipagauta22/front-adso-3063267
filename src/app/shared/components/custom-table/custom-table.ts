@@ -17,8 +17,7 @@ export interface TableColumn {
 })
 export class CustomTable <T> implements OnInit, AfterViewInit {
 
-  @Input() columns: TableColumn[] = [];
-  
+  @Input() columns: TableColumn[] = []; 
   // Usamos un setter para actualizar el DataSource automáticamente cuando cambien los datos
   @Input() set data(value: T[]) {
     this.dataSource.data = value;

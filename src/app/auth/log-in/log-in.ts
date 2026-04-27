@@ -48,7 +48,7 @@ export class LogIn {
         next: (res) => {
           console.log('Usuario autenticado:', res);
           // Aquí podrías usar el Router para ir al home
-          this.router.navigate(['/users']);
+          this.router.navigate(['/dashboard']);
         },
         error: (err) => {
           // Aquí podrías mostrar un mensaje con MatSnackBar

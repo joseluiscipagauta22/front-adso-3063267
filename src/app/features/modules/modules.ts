@@ -3,10 +3,10 @@ import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ModulesService } from './services/modules';
-import { ModulesForm } from './components/modules-form/modules-form';
+import { ModulesForm } from '../modules/components/modules-form/modules-form';
 import { ModuleModel } from './models/module.model';
 import { HttpErrorResponse } from '@angular/common/http';
-import { CustomTable, TableColumn } from '../shared/components/custom-table/custom-table';
+import { CustomTable, TableColumn } from '../../shared/components/custom-table/custom-table';
 
 @Component({
   selector: 'app-modules',
@@ -35,7 +35,7 @@ export class Modules {
   constructor(private dialog: MatDialog) { }
 
   openDialog() {
-    const dialogRef = this.dialog.open(ModulesForm, { width: '450px' });
+    const dialogRef = this.dialog.open(ModulesForm, { width: '550px' });
 
     dialogRef.afterClosed().subscribe(result => {
       // Si el usuario no canceló (result existe)
@@ -55,15 +55,9 @@ export class Modules {
     });
   }
 
-  // handleEdit(module: ModuleModel) {
-  //   console.log('Editando al usuario:', module);
-  //   // Aquí podrías abrir un diálogo de Angular Material con el formulario
-  //   // this.dialog.open(UserFormComponent, { data: user });
-  // }
-
   handleEdit(module: ModuleModel) {
     const dialogRef = this.dialog.open(ModulesForm, {
-      width: '450px',
+      width: '550px',
       data: module // <-- Pasamos el objeto completo al diálogo
     });
 

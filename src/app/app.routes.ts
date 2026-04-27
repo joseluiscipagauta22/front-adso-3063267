@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AdminLayoutComponent } from './core/components/admin-layout/admin-layout.component';
 import { authGuard } from './core/guards/auth.guard';
+import { moduleGuard } from './core/guards/module.guard';
 
 export const routes: Routes = [
     {
@@ -12,28 +13,42 @@ export const routes: Routes = [
         component: AdminLayoutComponent, // El cascarón de Material
         canActivate: [authGuard],
         children: [
-            // {
-            //     path: 'dashboard',
-            //     loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent)
-            // },
+            {
+                path: 'dashboard',
+                loadComponent: () => import('./features/dashboard/dashboard').then(m => m.Dashboard)
+            },
             {
                 path: 'users',
-                loadComponent: () => import('./users/users').then(m => m.Users)
+                canActivate: [moduleGuard],
+                data: { module: 'users' },
+                loadComponent: () => import('./features/users/users').then(m => m.Users)
             },
             {
                 path: 'roles',
-                loadComponent: () => import('./roles/roles').then(m => m.Roles)
+                canActivate: [moduleGuard],
+                data: { module: 'roles' },
+                loadComponent: () => import('./features/roles/roles').then(m => m.Roles)
             },
             {
                 path: 'modules',
-                loadComponent: () => import('./modules/modules').then(m => m.Modules)
+                canActivate: [moduleGuard],
+                data: { module: 'modules' },
+                loadComponent: () => import('./features/modules/modules').then(m => m.Modules)
             },
-            { path: '', redirectTo: 'users', pathMatch: 'full' }
+            {
+                path: 'not-found',
+                loadComponent: () => import('./features/page-not-found/page-not-found').then(m => m.PageNotFound)
+            },
+            { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]
     },
     {
-        path: '',
-        redirectTo: 'auth',
-        pathMatch: 'full'
+        path: '**',
+        redirectTo: 'not-found'
     }
+    // {
+    //     path: '',
+    //     redirectTo: 'auth',
+    //     pathMatch: 'full'
+    // }
 ];
