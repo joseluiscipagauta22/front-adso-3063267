@@ -71,6 +71,8 @@ export class Auth {
     return this.http.post<AuthResponse>(`${this.API_URL}/login`, credentials).pipe(
       tap((response) => {
         // Guardamos datos nuevos
+        console.log('mi', response);
+
         localStorage.setItem('token', response.access_token);
         this._authStatus.set(response);
       })
@@ -90,7 +92,7 @@ export class Auth {
 
     return this.http.get<AuthResponse>(`${this.API_URL}/check-status`).pipe(
       tap((response) => {
-        console.log('Validando sesión de:', response.user.email);
+        console.log('Validando sesión de:', response.user);
         this._authStatus.set(response);
         // Solo actualiza el token si el servidor generó uno nuevo
         localStorage.setItem('token', response.access_token);
@@ -123,5 +125,24 @@ export class Auth {
       ...currentStatus,
       user: updatedUser
     });
+  }
+
+  // auth.service.ts
+
+  public updateCurrentUser(updatedUser: User): void {
+    const currentStatus = this._authStatus();
+
+    // Verificamos que haya un usuario logueado y que sea el mismo que se editó
+    if (!currentStatus || !currentStatus.user || currentStatus.user.id !== updatedUser.id) {
+      return;
+    }
+
+    // Actualizamos el estado global
+    this._authStatus.set({
+      ...currentStatus,
+      user: updatedUser
+    });
+
+    console.log('Estado de usuario actualizado globalmente');
   }
 }

@@ -46,7 +46,7 @@ export class LogIn {
 
       this.authService.login(rawForm).subscribe({
         next: (res) => {
-          console.log('Usuario autenticado:', res);
+          // console.log('Usuario autenticado:', res);
           // Aquí podrías usar el Router para ir al home
           this.router.navigate(['/dashboard']);
         },

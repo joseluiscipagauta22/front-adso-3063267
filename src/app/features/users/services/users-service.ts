@@ -10,7 +10,7 @@ import { CreateUserDto, UserModel } from '../models/user.model';
 export class UsersService {
 
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/roles';
+  private apiUrl = 'http://localhost:3000/users';
 
   private userSignal = signal<UserModel[]>([]);
   public users = this.userSignal.asReadonly();
@@ -27,26 +27,29 @@ export class UsersService {
     );
   }
 
-  // updateRole(id: number, updatedRole: Partial<CreateRoleDto>) {
-  //   return this.http.patch<RoleModel>(`${this.apiUrl}/${id}`, updatedRole).pipe(
-  //     tap((updatedData) => {
-  //       // Actualizamos la señal buscando el rol por ID y fusionando los cambios
-  //       this.rolesSignal.update(roles =>
-  //         roles.map(role => role.id === id ? { ...role, ...updatedData } : role)
-  //       );
-  //     })
-  //   );
-  // }
+  update(id: number, updatedUser: Partial<CreateUserDto>) {
+    console.log('updatedUser', updatedUser);
+    return this.http.put<UserModel>(`${this.apiUrl}/${id}`, updatedUser).pipe(
+      tap((updatedData) => {
+        console.log('entra');
+        
+        // Actualizamos la señal buscando el rol por ID y fusionando los cambios
+        this.userSignal.update(users =>
+          users.map(user => user.id === id ? { ...user, ...updatedData } : user)
+        );
+      })
+    );
+  }
 
-  // deleteRole(id: number) {
-  //   return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
-  //     tap(() => {
-  //       // Filtramos el arreglo para quitar el rol eliminado
-  //       this.rolesSignal.update(roles => 
-  //         roles.filter(role => role.id !== id)
-  //       );
-  //     })
-  //   );
-  // }
+  delete(id: number) {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
+      tap(() => {
+        // Filtramos el arreglo para quitar el rol eliminado
+        this.userSignal.update(users => 
+          users.filter(user => user.id !== id)
+        );
+      })
+    );
+  }
 
 }

@@ -1,0 +1,8 @@
+<!-- <p>profile works!</p>
+<app-user-form [userData]="currentUser?()"></app-user-form> -->
+
+@if (currentUser(); as user) {
+  <app-user-form [userData]="user" [isProfileMode]="true"></app-user-form>
+} @else {
+  <p>Cargando perfil...</p>
+}

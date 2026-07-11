@@ -23,6 +23,10 @@
             <span matListItemTitle>{{ moduleName }}</span>
           </a>
         }
+        <a mat-list-item routerLink="/profile" routerLinkActive="active-link">
+          <!-- <mat-icon matListItemIcon>user</mat-icon> -->
+          <span matListItemTitle>Perfil</span>
+        </a>
         <a mat-list-item (click)="logout()">
           <span matListItemTitle>Cerrar sesion</span>
         </a>

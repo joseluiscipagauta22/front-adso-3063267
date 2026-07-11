@@ -36,6 +36,12 @@ export const routes: Routes = [
                 loadComponent: () => import('./features/modules/modules').then(m => m.Modules)
             },
             {
+                path: 'profile',
+                // canActivate: [moduleGuard],
+                // data: { module: 'modules' },
+                loadComponent: () => import('./features/profile/profile').then(m => m.Profile)
+            },
+            {
                 path: 'not-found',
                 loadComponent: () => import('./features/page-not-found/page-not-found').then(m => m.PageNotFound)
             },
